@@ -1,0 +1,436 @@
+/*
+ * The night desk of an aquarium: deep water, shifts the colour of foam, and coral for a
+ * broken rule and for nothing else.
+ */
+:root {
+  color-scheme: dark;
+  --deep: #0a2230;
+  --water: #0f2f40;
+  --night: #0b2634;
+  --raised: #173d50;
+  --line: #2a5164;
+  --foam: #c3ece2;
+  --text: #e9f5f3;
+  --quiet: #9dbcc4;
+  --coral: #ff7d66;
+  --on-light: #08202c;
+  font: 400 1rem/1.5 'Familjen Grotesk Variable', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--deep);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+::selection {
+  background: var(--foam);
+  color: var(--on-light);
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+body {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 28px 36px;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  color: var(--quiet);
+}
+
+.name {
+  color: var(--text);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  max-width: 22ch;
+  margin: 30px 0 26px;
+  font-size: 2.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2:focus {
+  outline: 0;
+}
+
+h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--quiet);
+  border-radius: 20px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--foam);
+  background: var(--foam);
+  color: var(--on-light);
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  align-items: start;
+  gap: 28px;
+}
+
+/* The week */
+
+.chart {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--water);
+  scrollbar-color: var(--line) transparent;
+}
+
+.sheet {
+  min-width: 780px;
+  padding: 0 16px 14px 0;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+}
+
+.who {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  padding: 9px 10px 8px 18px;
+  background: var(--water);
+  line-height: 1.3;
+}
+
+.who b {
+  font-weight: 600;
+}
+
+.who span {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.who .over {
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.flag {
+  width: 16px;
+  height: 12px;
+  margin-left: 2px;
+  color: var(--quiet);
+}
+
+.stripe {
+  fill: var(--deep);
+}
+
+.cell .flag {
+  display: block;
+  margin: 0 auto;
+  color: var(--on-light);
+}
+
+.cell .stripe {
+  fill: var(--coral);
+}
+
+.track {
+  --day: calc(100% * 24 / 174);
+  position: relative;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  /* Night, from 22:00 to 6:00, drawn once for each day. */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--night) 0 calc(var(--day) * 6 / 24),
+    transparent 0 calc(var(--day) * 22 / 24),
+    var(--night) 0 var(--day)
+  );
+}
+
+.track > * {
+  position: absolute;
+}
+
+.days .track {
+  min-height: 38px;
+  background: none;
+}
+
+.days span {
+  padding: 9px 0 0 calc(100% / 174 * 6);
+  color: var(--quiet);
+  font-weight: 600;
+  text-align: center;
+}
+
+.bar,
+.cell {
+  top: 8px;
+  height: 39px;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--foam);
+  background-clip: padding-box;
+  color: var(--on-light);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar:hover {
+  background: var(--text);
+  background-clip: padding-box;
+}
+
+.bar.broken {
+  background: var(--coral);
+  background-clip: padding-box;
+}
+
+.bar[aria-pressed='true'],
+.cell[aria-pressed='true'] {
+  outline: 3px solid var(--text);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.rest {
+  top: 27px;
+  height: 2px;
+  background: var(--line);
+}
+
+.rest.short {
+  z-index: 1;
+  height: 3px;
+  background: var(--coral);
+}
+
+.rest b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: var(--water);
+  color: var(--coral);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.off {
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(135deg, var(--line) 0 1px, var(--night) 1px 7px);
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.cover .track {
+  border: 0;
+  background: none;
+}
+
+.cell {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--quiet);
+  font-weight: 500;
+}
+
+.cell:hover {
+  border-radius: 6px;
+}
+
+.cell.broken {
+  border-radius: 6px;
+  background: var(--coral);
+  color: var(--on-light);
+  font-weight: 700;
+}
+
+/* Repairs */
+
+.note p {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--foam);
+  color: var(--on-light);
+  font-weight: 500;
+}
+
+.history {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+aside section > p {
+  margin-top: 10px;
+}
+
+.problems {
+  margin-top: 14px;
+}
+
+.problems li {
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.problems button {
+  margin-top: 10px;
+}
+
+.title p {
+  margin-top: 2px;
+  color: var(--quiet);
+}
+
+.title button {
+  margin-top: 12px;
+}
+
+.options {
+  margin-top: 24px;
+}
+
+.options > ul {
+  margin-top: 6px;
+}
+
+.options > ul li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.3;
+}
+
+.options li button {
+  flex: none;
+}
+
+.options em {
+  display: block;
+  color: var(--foam);
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+summary {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--text);
+}
+
+.refused {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.refused b {
+  font-weight: 600;
+}
+
+.refused p {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+footer {
+  margin-top: 40px;
+  color: var(--quiet);
+}
+
+@media (max-width: 1080px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 16px 28px;
+  }
+
+  h1 {
+    margin: 24px 0 20px;
+    font-size: 1.875rem;
+  }
+
+  .chart {
+    margin: 0 -16px;
+    border-radius: 0;
+  }
+
+  .line {
+    grid-template-columns: 144px minmax(0, 1fr);
+  }
+
+  .who {
+    padding-left: 16px;
+    font-size: 0.9375rem;
+  }
+}
